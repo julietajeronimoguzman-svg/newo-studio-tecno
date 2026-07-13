@@ -73,17 +73,49 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  /* ---------- Video del avatar: solo se carga el iframe al dar clic ---------- */
+  const videoPosterBtn = document.getElementById('videoPosterBtn');
+  const avatarVideoWrap = document.getElementById('avatarVideoWrap');
+
+  if (videoPosterBtn && avatarVideoWrap) {
+    videoPosterBtn.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://app.heygen.com/embeds/20791e98df1d48528dfe292d6ec6ba78?autoplay=1';
+      iframe.title = 'Presentación Newo Studio Tecno';
+      iframe.setAttribute('allow', 'autoplay; encrypted-media; fullscreen;');
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.style.width = '100%';
+      iframe.style.height = '100%';
+      iframe.style.border = '0';
+      avatarVideoWrap.innerHTML = '';
+      avatarVideoWrap.appendChild(iframe);
+    });
+  }
+
+  /* ---------- Botón "Copiar correo" (respaldo si no abre el programa de correo) ---------- */
+  document.querySelectorAll('.copy-email-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.email;
+      const original = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(email);
+        btn.textContent = '¡COPIADO!';
+        btn.classList.add('copied');
+      } catch (err) {
+        console.error('No se pudo copiar el correo:', err);
+        btn.textContent = 'NO SE PUDO COPIAR';
+      }
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  });
+
   /* ---------- Formulario de contacto ---------- */
   const form = document.getElementById('contactForm');
   const submitBtn = document.getElementById('formSubmitBtn');
   const statusEl = document.getElementById('formStatus');
-
-  // IMPORTANTE: este formulario usa FormSubmit.co para enviar el correo
-  // directo a tu bandeja de entrada SIN necesidad de un servidor propio.
-  // La primera vez que alguien lo envíe, FormSubmit te mandará un correo
-  // de confirmación a contacto.newotecno@gmail.com: debes darle clic a
-  // "confirmar" una sola vez para activar el formulario definitivamente.
-  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/contacto.newotecno@gmail.com';
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -92,30 +124,36 @@ document.addEventListener('DOMContentLoaded', () => {
     submitBtn.disabled = true;
     submitBtn.textContent = 'ENVIANDO...';
 
-    const data = {
-      Nombre: form.nombre.value,
-      Taller: form.taller.value,
-      Correo: form.email.value,
-      Mensaje: form.mensaje.value,
-      _subject: `Nueva solicitud de ${form.nombre.value} — ${form.taller.value}`
-    };
+    const formData = new FormData();
+    formData.append('Nombre', form.nombre.value);
+    formData.append('Taller', form.taller.value);
+    formData.append('Correo', form.email.value);
+    formData.append('Mensaje', form.mensaje.value);
+    formData.append('_captcha', 'false');
+    formData.append('_subject', `Nueva solicitud de ${form.nombre.value} — ${form.taller.value}`);
 
     try {
-      const res = await fetch(FORM_ENDPOINT, {
+      // ⚠️ IMPORTANTE: reemplaza "TU_FORM_ID_AQUI" con el ID real de tu formulario de Formspree.
+      // El ID anterior (xqkyzvan) no existe / no está activo, por eso el envío fallaba con error 404.
+      // Sigue los pasos que te indiqué para crear tu formulario y obtener el ID correcto.
+      const response = await fetch('https://formspree.io/f/xwvgkpov', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
       });
 
-      if (res.ok) {
+      if (response.ok) {
         statusEl.textContent = '¡Mensaje enviado! Te contactaremos en menos de 24 horas.';
         statusEl.classList.add('ok');
         form.reset();
       } else {
-        throw new Error('Respuesta no válida del servidor');
+        throw new Error('Error en el servidor');
       }
     } catch (err) {
-      statusEl.textContent = 'No se pudo enviar. Escríbenos directo a contacto.newotecno@gmail.com';
+      console.error('Error:', err);
+      statusEl.textContent = 'No se pudo enviar el mensaje. Por favor, escríbenos directo a: contacto.newotecno@gmail.com';
       statusEl.classList.add('err');
     } finally {
       submitBtn.disabled = false;

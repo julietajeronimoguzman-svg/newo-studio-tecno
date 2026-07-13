@@ -55,15 +55,17 @@
       <span class="corner corner--bl"></span>
       <span class="corner corner--br"></span>
 
-      <!-- Contenedor del video con el iframe de HeyGen directo -->
+      <!-- Video con miniatura: el iframe de HeyGen solo se carga cuando el usuario da clic -->
       <div class="video-frame__inner" id="avatarVideoWrap">
-        <iframe 
-          src="https://app.heygen.com/embeds/20791e98df1d48528dfe292d6ec6ba78?autoplay=0&loading=lazy" 
-          title="Presentación Newo Studio Tecno"
-          allow="autoplay; encrypted-media; fullscreen;" 
-          style="width: 100%; height: 100%; border: 0;"
-          allowfullscreen>
-        </iframe>
+        <button class="video-poster" id="videoPosterBtn" type="button" aria-label="Reproducir video de presentación">
+          <img
+            src="https://resource2.heygen.ai/video/20791e98df1d48528dfe292d6ec6ba78/vk5eqRxE7CcVCo7gRMZdusvymUwA8UjUJ/gif.gif"
+            alt="Presentación Newo Studio Tecno"
+            class="video-poster__img">
+          <span class="video-poster__play">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+          </span>
+        </button>
       </div>
     </div>
   </div>
@@ -80,7 +82,7 @@
       <div class="tabs__nav" role="tablist">
         <button class="tab-btn active" data-tab="tab1" role="tab" aria-selected="true">COTIZACIÓN INTELIGENTE</button>
         <button class="tab-btn" data-tab="tab2" role="tab" aria-selected="false">RASTREADOR DE ÓRDENES</button>
-        <button class="tab-btn" data-tab="tab3" role="tab" aria-selected="false">SEO LOCAL ARQUITECTÓNICO</button>
+        <button class="tab-btn" data-tab="tab3" role="tab" aria-selected="false">UBICACIÓN DIGITAL ESTRATÉGICA</button>
       </div>
 
       <div class="tabs__content">
@@ -90,7 +92,7 @@
             <span class="tab-pane__icon">
               <svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
             </span>
-            <h3>Smart Quotation Tool</h3>
+            <h3>Cotizador Inteligente</h3>
             <p>Tu cliente describe el daño, el sistema calcula el costo al instante. Sin llamadas, sin esperas. Cotizaciones automáticas 24/7 directamente en tu sitio.</p>
             <ul class="check-list">
               <li>Formulario guiado por dispositivo</li>
@@ -99,14 +101,14 @@
             </ul>
           </div>
           <div class="tab-pane__media">
-            <img src="https://images.pexels.com/photos/6754839/pexels-photo-6754839.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750" alt="Técnico diagnosticando un smartphone">
+            <img src="images/cotizador-inteligente.jpg.png" alt="Cotizador Inteligente Newo Studio Tecno">
           </div>
         </div>
 
         <div class="tab-pane" id="tab2">
           <div class="tab-pane__text">
             <span class="tab-pane__icon tab-pane__icon--green">
-              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-2h2zm0-4h-2V7h2z"/></svg>
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zm6-6.32V11c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v4.68L4 17.68V19h16v-1.32z"/></svg>
             </span>
             <h3>Rastreador de Órdenes en Tiempo Real</h3>
             <p>Se acabaron las llamadas de "¿ya está listo mi aparato?". Tu cliente entra a tu página, pone su número de orden y ve un semáforo en vivo con el estatus real de su equipo: Recibido, En diagnóstico, En reparación y Listo. Tú ganas horas de trabajo, tu cliente gana tranquilidad.</p>
@@ -117,16 +119,16 @@
             </ul>
           </div>
           <div class="tab-pane__media">
-            <img src="https://images.pexels.com/photos/2517330/pexels-photo-2517330.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750" alt="Técnico soldando un circuito en el taller">
+            <img src="images/rastreador-ordenes.jpg.png" alt="Rastreador de Órdenes en Tiempo Real Newo Studio Tecno">
           </div>
         </div>
 
         <div class="tab-pane" id="tab3">
           <div class="tab-pane__text">
             <span class="tab-pane__icon">
-              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/></svg>
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
             </span>
-            <h3>SEO Local Arquitectónico</h3>
+            <h3>Ubicación Digital Estratégica</h3>
             <p>Cuando alguien en tu colonia busca en Google "reparación de celulares cerca de mí", queremos que aparezcas tú primero, no tu competencia. Configuramos tu página para que Google te ubique como la opción más cercana y confiable de tu zona, sin que tengas que pagar publicidad cada mes.</p>
             <ul class="check-list">
               <li>Apareces primero en búsquedas de tu zona</li>
@@ -135,7 +137,7 @@
             </ul>
           </div>
           <div class="tab-pane__media">
-            <img src="https://images.pexels.com/photos/2628105/pexels-photo-2628105.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750" alt="Circuito y placa electrónica en primer plano">
+            <img src="images/ubicacion-digital.jpg.png" alt="Ubicación Digital Estratégica Newo Studio Tecno">
           </div>
         </div>
 
@@ -185,6 +187,15 @@
     <p class="eyebrow eyebrow--center">&lt;/&gt; CONTACTO</p>
     <h2 class="section__title section__title--center">INICIA TU <span class="text-gradient">PROYECTO</span></h2>
     <p class="section__subtitle">Cuéntanos sobre tu taller y te contactamos en menos de 24 horas.</p>
+    
+    <div class="contact-info-banner">
+      <svg viewBox="0 0 24 24" class="contact-info-banner__icon"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>
+      <div class="contact-info-banner__text">
+        <p class="contact-info-banner__label">¿Prefieres escribir directo?</p>
+        <a href="mailto:contacto.newotecno@gmail.com" class="contact-info-banner__email">contacto.newotecno@gmail.com</a>
+        <button type="button" class="copy-email-btn" data-email="contacto.newotecno@gmail.com">COPIAR CORREO</button>
+      </div>
+    </div>
 
     <form class="form" id="contactForm">
       <div class="form__row">
@@ -211,6 +222,12 @@
       <button type="submit" class="btn btn--primary btn--block" id="formSubmitBtn">ENVIAR MENSAJE</button>
       <p class="form__status" id="formStatus"></p>
     </form>
+    
+    <div class="contact-footer-info">
+      <p class="contact-footer-info__title">¿No te funciona el formulario? Escríbenos directo:</p>
+      <a href="mailto:contacto.newotecno@gmail.com" class="contact-footer-info__link">contacto.newotecno@gmail.com</a>
+      <button type="button" class="copy-email-btn" data-email="contacto.newotecno@gmail.com">COPIAR CORREO</button>
+    </div>
   </div>
 </section>
 
